@@ -1,0 +1,35 @@
+# Render Blueprint, FREE version: one free web service. The database lives on Neon (free, no card).
+# Free services sleep when idle; see documentation/deployment.md for how to keep it awake.
+services:
+  - type: web
+    name: safen-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: sh start.sh
+    healthCheckPath: /api/health
+    envVars:
+      # Match the Python version the tests ran on; confirm Render supports this exact version
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DATABASE_URL        # paste your Neon connection string
+        sync: false
+      - key: ENVIRONMENT
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://YOUR-SITE.vercel.app
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
