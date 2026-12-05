@@ -7,12 +7,12 @@ import AdminApp from './pages/admin/AdminApp.jsx'
 import Assistant from './pages/Assistant.jsx'
 import Opportunities from './pages/Opportunities.jsx'
 import Feedback from './pages/Feedback.jsx'
+import About from './pages/About.jsx'
 import ComingSoon from './pages/ComingSoon.jsx'
 import ContentList from './components/content/ContentList.jsx'
 import ArticlePage from './components/content/ArticlePage.jsx'
 
 const SOON = [
-  ['about', 'About', 'About this platform.', 'The about text is waiting for final wording.'],
 ]
 
 const SECTIONS = [
@@ -33,6 +33,7 @@ export default function App() {
         <Route path="privacy" element={<Privacy />} />
         <Route path="opportunities" element={<Opportunities />} />
         <Route path="feedback" element={<Feedback />} />
+        <Route path="about" element={<About />} />
         {SECTIONS.map(([path, kind, title, intro, back, tone]) => [
           <Route key={path} path={path} element={<ContentList kind={kind} base={`/${path}`} title={title} intro={intro} tone={tone} />} />,
           <Route key={`${path}/:slug`} path={`${path}/:slug`} element={<ArticlePage kind={kind} base={`/${path}`} backLabel={back} tone={tone} />} />,
